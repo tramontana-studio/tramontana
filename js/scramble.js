@@ -5,10 +5,11 @@
   // Same effect as the Berlin / Milano / Trapani cities: each letter flickers
   // through random upper/lower-case letters, settling on the real one over the steps.
   const STEPS = 8;
-  const INTERVAL = 40;
+  const INTERVAL = 2000 / 18; // same per-step speed as the cities (2s over 18 steps)
   const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-  const rndChar = () => CHARS[Math.floor(Math.random() * CHARS.length)];
-  const isLetter = (ch) => /[A-Za-z]/.test(ch);
+  const rnd = (set) => set[Math.floor(Math.random() * set.length)];
+  // Letters flicker through letters, digits through digits (the coordinates are mostly digits).
+  const scrambleChar = (ch) => (/[A-Za-z]/.test(ch) ? rnd(CHARS) : /[0-9]/.test(ch) ? rnd('0123456789') : ch);
 
   const textNodes = (el) => {
     const out = [];
@@ -36,7 +37,7 @@
       }
       nodes.forEach((n, i) => {
         n.nodeValue = [...originals[i]]
-          .map((ch) => (isLetter(ch) && Math.random() > step / STEPS ? rndChar() : ch))
+          .map((ch) => (Math.random() > step / STEPS ? scrambleChar(ch) : ch))
           .join('');
       });
       setTimeout(tick, INTERVAL);
