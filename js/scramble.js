@@ -2,12 +2,13 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const STEPS = 4;
-  const INTERVAL = 45;
-  const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const LOWER = 'abcdefghijklmnopqrstuvwxyz';
-  const pick = (s) => s[Math.floor(Math.random() * s.length)];
-  const rand = (ch) => (/[A-Z]/.test(ch) ? pick(UPPER) : /[a-z]/.test(ch) ? pick(LOWER) : ch);
+  // Same effect as the Berlin / Milano / Trapani cities: each letter flickers
+  // through random upper/lower-case letters, settling on the real one over the steps.
+  const STEPS = 8;
+  const INTERVAL = 40;
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  const rndChar = () => CHARS[Math.floor(Math.random() * CHARS.length)];
+  const isLetter = (ch) => /[A-Za-z]/.test(ch);
 
   const textNodes = (el) => {
     const out = [];
@@ -28,17 +29,15 @@
 
     const tick = () => {
       step += 1;
-      if (step > STEPS) {
+      if (step >= STEPS) {
         nodes.forEach((n, i) => { n.nodeValue = originals[i]; });
         running.delete(el);
         return;
       }
-      // Each step settles more letters from the left; the rest stay random.
-      const settled = step / (STEPS + 1);
       nodes.forEach((n, i) => {
-        const src = originals[i];
-        const keep = Math.floor(src.length * settled);
-        n.nodeValue = src.slice(0, keep) + [...src.slice(keep)].map(rand).join('');
+        n.nodeValue = [...originals[i]]
+          .map((ch) => (isLetter(ch) && Math.random() > step / STEPS ? rndChar() : ch))
+          .join('');
       });
       setTimeout(tick, INTERVAL);
     };
