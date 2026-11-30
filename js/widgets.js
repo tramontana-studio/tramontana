@@ -219,7 +219,7 @@ function initCities(container) {
 
 function initWeather(el) {
   el.innerHTML = `
-    <span>38.0171° N, 12.5074° E</span>
+    <span>38.0171°N, 12.5074°E</span>
     <span data-time>--:-- CET</span>
     <span data-temp>--°C</span>
     <span class="weather__wind">
