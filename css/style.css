@@ -112,13 +112,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .about {
   position: fixed; left: calc(50% - 326px); top: calc(50% - 160px);
-  width: 652px; height: 320px; z-index: 355;
+  width: 652px; height: 308px; z-index: 355;
 }
 .about__text { position: absolute; left: 0; top: -6px; width: 527px; font: var(--font-about); }
 .about__text p + p { margin-top: 26px; }
 .about__text .sans { font-size: .917em; }
 .about .close { top: -2px; }
-.about .weather { position: absolute; left: 238px; top: 292px; width: 414px; height: 28px; }
+.about .weather { position: absolute; left: 238px; top: 292px; width: 414px; height: 16px; }
 
 .weather {
   display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
