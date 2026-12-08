@@ -187,7 +187,7 @@ const ANIMATIONS = {
       state = to;
       return seg;
     });
-    return { el, segments, offscreen, endAtPage: def.end === 'page', smooth: def.smooth !== false };
+    return { el, segments, offscreen, endAtPage: def.end === 'page', smooth: !!def.smooth };
   }
 
   function render(timeline, scroll) {
@@ -257,9 +257,9 @@ const ANIMATIONS = {
     return Math.max(0, (document.documentElement.scrollHeight - tallest) / Stage.scale);
   }
 
-  // All animations glide (opt out with 'smooth: false') toward the scroll position instead of
+  // Smoothed animations ('smooth: true') glide toward the scroll position instead of
   // jumping to it, so uneven scroll steps on phones don't show as jerky movement.
-  const SMOOTH_TIME = 0.32; // seconds to cover ~63% of the remaining distance
+  const SMOOTH_TIME = 0.14; // seconds to cover ~63% of the remaining distance
   let lastFrame = 0, frame = 0;
 
   function currentScroll() {
